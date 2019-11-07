@@ -6,8 +6,7 @@ Ingegnere Elettronico Senior presso Aesys
 
 
 
-## INDICE
-
+ 
 
 
 # Introduzione
@@ -25,14 +24,14 @@ https://github.com/fdiaspro/funct_state_machine/releases/tag/Thread_Vers
 
 
 # Descrizione macchina a stati da implementare
-La macchina a stati finiti è una modalità per descrivere un processo che si basa su due entità
-Lo stato
-L’evento che implica la transizione di stato
-Nella figura seguente ne possiamo vedere un esempio: abbiamo modellato un motore elettrico che tramite un potenziometro può 
-Partire
-Variare la velocità
-Fermarsi
-Spegnersi
+La macchina a stati finiti è una modalità per descrivere un processo che si basa su due entità<br>
+Lo stato<br>
+L’evento che implica la transizione di stato<br>
+Nella figura seguente ne possiamo vedere un esempio: abbiamo modellato un motore elettrico che tramite un potenziometro può <br>
+Partire<br>
+Variare la velocità<br>
+Fermarsi<br>
+Spegnersi<br>
 ![Macchina a Stati](https://github.com/fdiaspro/funct_state_machine/blob/master/Engine.jpg)
 <br>
 La modellizzazione del processo è molto semplice: si parte da uno stato IDLE nel quale si permane a meno che non venga dato un comando con velocità superiore a zero ed in questo caso il motore va in START.  In START se si varia la velocità si va in CHANGE SPEED se la velocità e maggiore di zero, altrimenti in STOP.  In CHANGE SPEED si rimane fintanto che non si dà velocità pari a zero, in questo caso si va in STOP. Da STOP o si dà velocità maggiore zero e si torna in CHANGE SPEED, oppure con zero si torna in IDLE (spegnendo il motore).
