@@ -1,4 +1,4 @@
-C++ - Macchina a Stati Finiti con il Functor Pattern
+# C++ - Macchina a Stati Finiti con il Functor Pattern
 
 Franco Diaspro
 Ingegnere Elettronico Senior presso Aesys
@@ -19,7 +19,7 @@ Riferimenti	20
 
 
 
-Introduzione
+# Introduzione
 L’implementazione delle macchine a stati è eseguita con diversi approcci .Studiando il Functor pattern, ho avuto l’intuizione che questo pattern è perfetto per implementare una macchina a stati. Con questo obiettivo e per rendere un servizio alla didattica sia di chi usa i functor che di chi sviluppa macchine a stati finiti ho cominciato a sviluppare il progetto che descriverò in quest’articolo.
 Il codice del progetto si può trovare in
 
@@ -33,7 +33,7 @@ https://github.com/fdiaspro/funct_state_machine/releases/tag/Thread_Vers
 
 
 
-Descrizione macchina a stati da implementare
+# Descrizione macchina a stati da implementare
 La macchina a stati finiti è una modalità per descrivere un processo che si basa su due entità
 Lo stato
 L’evento che implica la transizione di stato
@@ -47,7 +47,7 @@ La modellizzazione del processo è molto semplice: si parte da uno stato IDLE ne
 Questo semplice processo lo implementeremo utilizzando come linguaggio il C++11.
 
 
-Introduzione al functor pattern
+# Introduzione al functor pattern
 Andiamo a descrivere in questo paragrafo una versione semplificata del functor pattern. Questa metodologia di programmazione utilizza i template: grazie a questa tecnica possiamo indicare un approccio (policy) per affrontare problematiche che saranno poi implementate attraverso le classi che svilupperemo: le classi che implementano la policy sono dette “policy classes”. Attraverso l’utilizzo di diverse tipi di classi nella specifica dei template possiamo utilizzare questo modello in un’infinità di casi.
 
 La policy che stiamo ora osservando ci dice che abbiamo una classe P che utilizziamo come Parametro dell’operator() (Functor) che poi ci restituirà una classe di tipo R come Risultato.
@@ -60,7 +60,7 @@ Con queste elementi in mente possiamo affrontare il successivo paragrafo.
   
 
 
-Implementare la macchina a stati con la policy del functor
+# Implementare la macchina a stati con la policy del functor
 
 Nel precedente paragrafo abbiamo visto un modello (policy) che ha un classe, utilizzata come parametro, una classe che attraverso un suo operatore riceve questo parametro lo trasforma in un risultato. Ora pensiamo a cosa è una macchina: uno stato riceve un evento ed attraverso una regola va in un’altro stato (che potrebbe essere il medesimo). Quindi se riprendiamo i tre punti visti nel paragrafo precedente possiamo riepilogare nel modo seguente
 P → Event Data
@@ -73,7 +73,7 @@ Sopra l’implementazione della classe EventData, mentre di seguito la classe ch
 
 Possiamo cominciare a pensare alla classe che rappresenta lo stato ed a quelle che contiene l’operatore che governa la transizione come la stessa classe: nel prossimo paragrafo vedremo come.
 
-Implementazione Macchina a Stati
+# Implementazione Macchina a Stati
 Con gli elementi visti in precedenza possiamo passare ad implementare una soluzione software per il processo descritto nel paragrafo Descrizione macchina a stati da implementare. Per prima cosa andiamo a definire la classe EventData che nel nostro caso sarà la velocità
 
 In questo caso la velocità si può rappresentare con un intero positivo, ma se si hanno altri tipi di evento, si possono  modellare con un’opportuna  classe  e poi utilizzarla nella specializzazione della classe EventData.
@@ -104,7 +104,7 @@ Analogamente sono stati sviluppati gli altri stati, il codice completo si può t
 
 
 
-Esecuzione della Macchina a Stati
+# Esecuzione della Macchina a Stati
 Ora andiamo a vedere come usare la macchina a stati implementata, nella figura di seguito ne vediamo un esempio.
 
  Carichiamo una serie di eventData in un vettore, nel nostro caso è un vettore interno all’applicazione ma gli eventData potrebbero arrivare da una coda di rete. Un ciclo for scoderà gli elementi dal vettore e li fornirà alle classi della macchina a stati determinandone l’evoluzione come mostrato di seguito
@@ -119,7 +119,7 @@ Ora andiamo a vedere come usare la macchina a stati implementata, nella figura d
 
 
 
-Implementazione macchina a stati con due generatori di eventi.
+# Implementazione macchina a stati con due generatori di eventi.
 Ora andiamo a vedere come abbiamo implementato il modello descritto nel paragrafo precedente. Le due sorgenti le abbiamo  implementate con due thread che riempiono lo standard vector eventData attraverso la thread function. La thread function riceve per reference il vettore degli eventi e lo riempie con una cadenza che passiamo ugualmente dall’esterno. Per semplicità passiamo anche la velocità da impostare al thread, questo è uno sporco trucco per capire da quale thread arriva l’evento. La cadenza di generazione degli eventi ha valori temporali alti per un processo real time. Come già detto nel primo articolo, nel nostro caso riempiamo noi il vector ma in un caso reale questi eventi potrebbero arrivare dalla rete o prodotti sul campo da sensori o trasduttori. 
 
 Il blocco che governa le transizioni di stato l’abbiamo tolto dal main e l’abbiamo messo in un thread separato che preoccupa guida l’evoluzione della macchina a stati. In questo modo lasciamo il main al suo mestiere: istanziare e coordinare risorse. La funzione moveEngine sarà quella che implementa l’evoluzione della macchina a stati;  contiene un ciclo while all’infinito, questo è un caso tipico delle applicazioni real time: è buona norma mettere una funzione di sleep in ciclo così definito, altrimenti potrebbe finire che assorbe tutte le risorse dell’host mandando la macchina in crash (un modo semplice per implementare un virus: dare una priorità di livello kernel ad un processo con un while infinito).
@@ -137,10 +137,10 @@ Possiamo vedere come gli eventi vengano elaborati quasi in real time e vediamo c
 
 
 
-Conclusioni
+# Conclusioni
 In conclusione vogliamo ricordare l’obiettivo di questa attività: fornire una metodologia per l’implementazione di una macchina a stati. Abbiamo poi implementato questa metodologia in C++11 cercando di mostrare a livello basilare le proprietà dei nuovi oggetti. La disponibilità di oggetti sempre più complessi, uniti ad una strategia di programmazione appropriata riesce a semplificare lo sviluppo del codice migliorando il carico di attività all’interno dei gruppi di lavoro. Inoltre se il codice adotta dei modelli semplici si rende più immediata  la condivisione  e la manutenzione del codice stesso.
 
-Riferimenti
+# Riferimenti
 State Machine Design in C++, CodeProject, by David Lafreniere, 20 Feb 2019
 C++ State Machine with Threads, CodeProject, by David Lafreniere 26 Jan 2019
 Modern C++ Design: Generic Programming and Design Patterns Applied, By Andrei Alexandrescu, Addison Wesley, February 01, 2001
