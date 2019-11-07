@@ -33,7 +33,8 @@ Partire
 Variare la velocità
 Fermarsi
 Spegnersi
-![Macchina a Stati](https://docs.google.com/drawings/d/1LFO6d4zAPTy0ds9ed5jIV39SI8Wv2uyYBFEbqdhOe9k/edit?usp=sharing)
+![Macchina a Stati](https://github.com/fdiaspro/funct_state_machine/blob/master/Engine.jpg)
+<br>
 La modellizzazione del processo è molto semplice: si parte da uno stato IDLE nel quale si permane a meno che non venga dato un comando con velocità superiore a zero ed in questo caso il motore va in START.  In START se si varia la velocità si va in CHANGE SPEED se la velocità e maggiore di zero, altrimenti in STOP.  In CHANGE SPEED si rimane fintanto che non si dà velocità pari a zero, in questo caso si va in STOP. Da STOP o si dà velocità maggiore zero e si torna in CHANGE SPEED, oppure con zero si torna in IDLE (spegnendo il motore).
 Questo semplice processo lo implementeremo utilizzando come linguaggio il C++11.
 
@@ -132,11 +133,11 @@ Possiamo vedere come gli eventi vengano elaborati quasi in real time e vediamo c
 In conclusione vogliamo ricordare l’obiettivo di questa attività: fornire una metodologia per l’implementazione di una macchina a stati. Abbiamo poi implementato questa metodologia in C++11 cercando di mostrare a livello basilare le proprietà dei nuovi oggetti. La disponibilità di oggetti sempre più complessi, uniti ad una strategia di programmazione appropriata riesce a semplificare lo sviluppo del codice migliorando il carico di attività all’interno dei gruppi di lavoro. Inoltre se il codice adotta dei modelli semplici si rende più immediata  la condivisione  e la manutenzione del codice stesso.
 
 # Riferimenti
-State Machine Design in C++, CodeProject, by David Lafreniere, 20 Feb 2019
-C++ State Machine with Threads, CodeProject, by David Lafreniere 26 Jan 2019
-Modern C++ Design: Generic Programming and Design Patterns Applied, By Andrei Alexandrescu, Addison Wesley, February 01, 2001
-Learn Advanced C++ Programming, by John Purcell, Udemy, Corso Online
-Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14, Scott Meyers, O’Reilly, dic 2014
+State Machine Design in C++, CodeProject, by David Lafreniere, 20 Feb 2019 <br>
+C++ State Machine with Threads, CodeProject, by David Lafreniere 26 Jan 2019 <br>
+Modern C++ Design: Generic Programming and Design Patterns Applied, By Andrei Alexandrescu, Addison Wesley, February 01, 2001 <br>
+Learn Advanced C++ Programming, by John Purcell, Udemy, Corso Online <br>
+Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14, Scott Meyers, O’Reilly, dic 2014 <br>
 
 
 
