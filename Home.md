@@ -6,16 +6,7 @@ Ingegnere Elettronico Senior presso Aesys
 
 
 
-INDICE
-Introduzione	4
-Descrizione macchina a stati da implementare	5
-Introduzione al functor pattern	7
-Implementare la macchina a stati con la policy del functor	9
-Implementazione Macchina a Stati	11
-Esecuzione della Macchina a Stati	14
-Implementazione macchina a stati con due generatori di eventi.	16
-Conclusioni	20
-Riferimenti	20
+## INDICE
 
 
 
