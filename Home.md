@@ -33,7 +33,7 @@ Partire
 Variare la velocità
 Fermarsi
 Spegnersi
-
+![Macchina a Stati](https://docs.google.com/drawings/d/1LFO6d4zAPTy0ds9ed5jIV39SI8Wv2uyYBFEbqdhOe9k/edit?usp=sharing)
 La modellizzazione del processo è molto semplice: si parte da uno stato IDLE nel quale si permane a meno che non venga dato un comando con velocità superiore a zero ed in questo caso il motore va in START.  In START se si varia la velocità si va in CHANGE SPEED se la velocità e maggiore di zero, altrimenti in STOP.  In CHANGE SPEED si rimane fintanto che non si dà velocità pari a zero, in questo caso si va in STOP. Da STOP o si dà velocità maggiore zero e si torna in CHANGE SPEED, oppure con zero si torna in IDLE (spegnendo il motore).
 Questo semplice processo lo implementeremo utilizzando come linguaggio il C++11.
 
